@@ -42,10 +42,6 @@ def calc_path(control: np.ndarray, time: int = 200, dt: float = 0.1):
 
 
 def calc_target(control: np.ndarray):
-    """
-    Funkcja celu do maksymalizacji.
-    Cel: wylądować jak najbliżej x=350. Im bliżej, tym lepiej (0 to optimum).
-    """
     pathx, _ = calc_path(control)
     return -(pathx[-1] - 350.0) ** 2
 
@@ -53,19 +49,17 @@ def calc_target(control: np.ndarray):
 # ===== Funkcje genetyczne ======
 
 def one_point_crossover(a: np.ndarray, b: np.ndarray, rng: np.random.Generator) -> Tuple[np.ndarray, np.ndarray]:
-    """Krzyżowanie jednopunktowe dwóch binarnych genomów."""
     assert a.shape == b.shape and a.ndim == 1
     n = a.shape[0]
     if n <= 1:
         return a.copy(), b.copy()
-    point = rng.integers(1, n)  # punkt w [1, n-1]
+    point = rng.integers(1, n)
     c1 = np.concatenate([a[:point], b[point:]])
     c2 = np.concatenate([b[:point], a[point:]])
     return c1, c2
 
 
-def bitflip_mutation(genome: np.ndarray, p_m: float, rng: np.random.Generator) -> np.ndarray:
-    """Mutacja bitowa z prawdopodobieństwem p_m na bit."""
+def mutation(genome: np.ndarray, p_m: float, rng: np.random.Generator) -> np.ndarray:
     mask = rng.random(genome.shape, dtype=np.float64) < p_m
     return np.bitwise_xor(genome, mask.astype(np.uint8))
 
@@ -84,11 +78,6 @@ def enforce_max_ones(genome: np.ndarray, max_ones: int, rng: np.random.Generator
 
 
 def roulette_wheel_selection(fitness: np.ndarray, rng: np.random.Generator, size: int) -> np.ndarray:
-    """
-    Selekcja ruletkowa. Dla stabilności przesuwamy do dodatnich wag:
-    w_i = (f_i - f_min) + eps.
-    Zwraca indeksy wybranych rodziców (z powtórzeniami).
-    """
     f = fitness.astype(np.float64)
     f_min = f.min()
     weights = (f - f_min) + 1e-12
@@ -99,10 +88,6 @@ def roulette_wheel_selection(fitness: np.ndarray, rng: np.random.Generator, size
 # ===== Algorytm genetyczny ======
 
 class GeneticAlgorithm:
-    """
-    Sukcesja generacyjna.
-    Reprezentacja: binarny genom długości 2*time_steps (dla każdego kroku: [cx, cz]).
-    """
 
     def __init__(
         self,
@@ -112,7 +97,6 @@ class GeneticAlgorithm:
         crossover_rate: float = 0.9,
         mutation_rate: float = 0.002,
         max_ones: int = 300,
-        seed: Optional[int] = None,
     ):
         self.time_steps = int(time_steps)
         self.genome_length = 2 * int(time_steps)
@@ -121,7 +105,7 @@ class GeneticAlgorithm:
         self.crossover_rate = float(crossover_rate)
         self.mutation_rate = float(mutation_rate)
         self.max_ones = int(max_ones)
-        self.rng = np.random.default_rng(seed)
+        self.rng = np.random.default_rng()
 
     def get_parameters(self) -> Dict:
         return {
@@ -144,12 +128,6 @@ class GeneticAlgorithm:
         return pop
 
     def solve(self, x0: Optional[np.ndarray] = None):
-        """
-        Zwraca:
-          best_genome: np.ndarray (L,)
-          best_fitness: float
-          history: dict z przebiegiem ('best','mean','std','best_genome')
-        """
         if x0 is not None:
             x0 = x0.astype(np.uint8).ravel()
             assert x0.size == self.genome_length
@@ -167,16 +145,16 @@ class GeneticAlgorithm:
         hist_best, hist_mean, hist_std = [], [], []
 
         for _ in range(self.generations):
-            # Selekcja ruletkowa rodziców
+            # Selekcja ruletkowa
             parent_ids = roulette_wheel_selection(fitness, self.rng, size=self.population_size)
             parents = pop[parent_ids]
 
-            # Tworzenie nowej populacji (parujemy losowo)
+            # Nowa populacja
             new_pop = []
             perm = self.rng.permutation(parents.shape[0])
             for i in range(0, parents.shape[0], 2):
                 if i + 1 >= parents.shape[0]:
-                    c = bitflip_mutation(parents[perm[i]].copy(), self.mutation_rate, self.rng)
+                    c = mutation(parents[perm[i]].copy(), self.mutation_rate, self.rng)
                     c = enforce_max_ones(c, self.max_ones, self.rng)
                     new_pop.append(c)
                     break
@@ -187,13 +165,13 @@ class GeneticAlgorithm:
                 else:
                     c1, c2 = p1.copy(), p2.copy()
 
-                c1 = bitflip_mutation(c1, self.mutation_rate, self.rng)
-                c2 = bitflip_mutation(c2, self.mutation_rate, self.rng)
+                c1 = mutation(c1, self.mutation_rate, self.rng)
+                c2 = mutation(c2, self.mutation_rate, self.rng)
                 c1 = enforce_max_ones(c1, self.max_ones, self.rng)
                 c2 = enforce_max_ones(c2, self.max_ones, self.rng)
                 new_pop.extend([c1, c2])
 
-            # Czysta sukcesja generacyjna
+            # Sukcesja generacyjna
             pop = np.array(new_pop, dtype=np.uint8)[: self.population_size]
 
             # Ewaluacja i statystyki
