@@ -2,7 +2,7 @@ from typing import Dict, Tuple, Optional
 import numpy as np
 
 
-# ===== Fizyczny model i funkcja celu ======
+# Fizyczny model i funkcja celu
 
 def calc_path(control: np.ndarray, time: int = 200, dt: float = 0.1):
 
@@ -46,7 +46,7 @@ def calc_target(control: np.ndarray):
     return -(pathx[-1] - 350.0) ** 2
 
 
-# ===== Funkcje genetyczne ======
+# Funkcje genetyczne
 
 def one_point_crossover(a: np.ndarray, b: np.ndarray, rng: np.random.Generator) -> Tuple[np.ndarray, np.ndarray]:
     assert a.shape == b.shape and a.ndim == 1
@@ -85,7 +85,7 @@ def roulette_wheel_selection(fitness: np.ndarray, rng: np.random.Generator, size
     return rng.choice(len(f), size=size, replace=True, p=prob)
 
 
-# ===== Algorytm genetyczny ======
+# Algorytm genetyczny
 
 class GeneticAlgorithm:
 
@@ -198,5 +198,4 @@ class GeneticAlgorithm:
 
 
 def genome_to_control(genome: np.ndarray, time_steps: int = 200) -> np.ndarray:
-    """Zamiana genomu (L=2*time_steps) na kontrolę (time_steps, 2) typu float."""
     return genome.astype(float).reshape(time_steps, 2)
