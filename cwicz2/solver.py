@@ -34,6 +34,7 @@ EvalFn = Callable[[GameState, Any], float]
 class SearchStats:
     nodes: int = 0  # ile stanów odwiedziliśmy
 
+
 def alpha_beta_search(
     state: GameState,
     depth: int,
@@ -102,7 +103,7 @@ def alpha_beta_search(
                 child = s.make_move(move)
                 value = max(value, _alphabeta_value(child, d - 1, alpha, beta))
                 alpha = max(alpha, value)
-                if alpha >= beta:
+                if alpha > beta:
                     break  # obcięcie beta
             return value
         else:
@@ -111,7 +112,7 @@ def alpha_beta_search(
                 child = s.make_move(move)
                 value = min(value, _alphabeta_value(child, d - 1, alpha, beta))
                 beta = min(beta, value)
-                if alpha >= beta:
+                if alpha > beta:
                     break  # obcięcie alfa
             return value
 
