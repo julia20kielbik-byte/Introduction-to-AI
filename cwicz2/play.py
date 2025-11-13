@@ -81,23 +81,12 @@ def describe_move(move: DotsAndBoxesMove) -> str:
     """
     Ładny, tekstowy opis ruchu.
 
-    UWAGA: w bibliotece współrzędne dla 'h' i 'v' są inne:
-
-    - Dla linii poziomych ("h"):
-        move.loc = (kol, wiersz)
-      więc do opisu chcemy:
-        wiersz = move.loc[1], kol = move.loc[0]
-
-    - Dla linii pionowych ("v"):
-        move.loc = (wiersz, kol)
-      więc do opisu:
-        wiersz = move.loc[0], kol = move.loc[1]
     """
     if move.connection == "h":
-        col, row = move.loc  # (kol, wiersz)
+        col, row = move.loc
         return f"H (wiersz={row}, kol={col}) – pozioma linia"
     else:
-        row, col = move.loc  # (wiersz, kol)
+        row, col = move.loc
         return f"V (wiersz={row}, kol={col}) – pionowa linia"
 
 
@@ -109,7 +98,7 @@ def play_vs_ai():
     print("Rozmiar planszy Szewca to N x N pól (czyli N+1 punktów w każdym kierunku).")
     board_size = choose_int("Podaj N (np. 2, 3, 4) [domyślnie 3]: ", 1)
     if board_size <= 0:
-        board_size = 3  # domyślna wartość
+        board_size = 3
 
     # --- wybór poziomu trudności ---
     print("\nWybierz poziom trudności komputera:")
@@ -147,8 +136,7 @@ def play_vs_ai():
     print(f"Człowiek gra jako gracz {human_player.char}")
     print(f"Komputer gra jako gracz {ai_player.char} (poziom {level}, głębokość={depth_ai})\n")
 
-    # Możesz ustawić False, jeśli chcesz, by komputer grał za każdym razem inaczej
-    use_fixed_seed = True
+    use_fixed_seed = False
     rng = random.Random(123) if use_fixed_seed else random
 
     # --- główna pętla gry ---
@@ -178,7 +166,7 @@ def play_vs_ai():
                 len(moves) - 1,
             )
             chosen_move = moves[move_idx]
-            print(f"Wybrałaś ruch: {describe_move(chosen_move)}")
+            print(f"Wybrałeś ruch: {describe_move(chosen_move)}")
             state = state.make_move(chosen_move)
 
         else:

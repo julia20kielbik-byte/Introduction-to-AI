@@ -40,12 +40,7 @@ def play_one_game(
 ) -> Tuple[Optional[Player], dict]:
     """
     Rozgrywa jedną partię Szewca.
-
-    Jeśli limit_only_player1 == True:
-        - tylko gracz 1 ma ograniczenie max_moves_per_node,
-        - gracz 2 przeszukuje pełne drzewo (bez ograniczenia).
-    W przeciwnym razie:
-        - obaj gracze korzystają z tego samego max_moves_per_node.
+    
     """
     game = DotsAndBoxes(size=size)
     state: DotsAndBoxesState = game.state
@@ -146,7 +141,7 @@ def experiment():
         print(f"  Remisy: {results['draw']}")
 
 
-# --- zadania dodatkowe (dla chętnych) ---
+# --- zadania dodatkowe ---
 def extra_experiments():
     """
     Analiza wpływu ograniczenia liczby ruchów w węźle:
@@ -160,7 +155,6 @@ def extra_experiments():
     depth = 3
     games_per_case = 20
 
-    # None = przypadek bazowy (bez ograniczenia, obaj gracze)
     max_moves_options = [None, 2, 5, 10, 15, 20]
 
     for max_moves in max_moves_options:
