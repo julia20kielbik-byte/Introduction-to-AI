@@ -22,8 +22,8 @@ class DecisionTreeID3:
         self.max_depth = max_depth
         self.root_: Optional[ID3Node] = None
         self.feature_names_: Optional[List[str]] = None
-        self._X: Optional[np.ndarray] = None  # dane treningowe jako numpy (stringi)
-        self._y: Optional[np.ndarray] = None  # etykiety jako numpy
+        self._X: Optional[np.ndarray] = None
+        self._y: Optional[np.ndarray] = None
 
     @staticmethod
     def _entropy(y: np.ndarray) -> float:
