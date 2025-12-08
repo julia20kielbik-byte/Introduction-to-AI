@@ -1,6 +1,7 @@
 import numpy as np
 
-#1D
+# 1D
+
 
 def ackley_1d(x: float | np.ndarray) -> float | np.ndarray:
     x = np.asarray(x)
@@ -18,7 +19,8 @@ def ackley_1d_grad(x: float | np.ndarray) -> float | np.ndarray:
     term2_grad = 2.0 * np.pi * np.exp(np.cos(2.0 * np.pi * x)) * np.sin(2.0 * np.pi * x)
     return term1_grad + term2_grad
 
-#2D
+# 2D
+
 
 def ackley_2d(xy: np.ndarray) -> float:
     x, y = xy[0], xy[1]
@@ -48,12 +50,13 @@ def ackley_2d_grad(xy: np.ndarray) -> np.ndarray:
 
     return np.array([term1_x + term2_x, term1_y + term2_y])
 
+
 def gradient_descent(
     f,
     grad_f,
     x0,
     alpha: float,
-    max_iters: int = 1000,
+    max_iters: int = 10000,
     tol: float = 1e-6
 ):
     x = np.array(x0, dtype=float)
@@ -72,3 +75,87 @@ def gradient_descent(
         x = x_new
 
     return x, f(x), np.array(history)
+
+
+def gradient_descent_momentum(
+    f,
+    grad_f,
+    x0,
+    alpha: float,
+    beta: float = 0.9,
+    max_iters: int = 10000,
+    tol: float = 1e-6
+):
+    x = np.array(x0, dtype=float)
+    v = np.zeros_like(x)
+    history = [x.copy()]
+
+    for k in range(max_iters):
+        g = grad_f(x)
+        v = beta * v + alpha * g
+        x_new = x - v
+        history.append(x_new.copy())
+
+        if np.linalg.norm(x_new - x) < tol:
+            x = x_new
+            break
+        x = x_new
+
+    return x, f(x), np.array(history)
+
+
+def multi_start_gd(
+    f,
+    grad_f,
+    alpha: float,
+    restarts: int = 20,
+    max_iters: int = 10000,
+    low: float = -5,
+    high: float = 5,
+    dim: int = 1
+):
+    best_x = None
+    best_val = np.inf
+    best_hist = None
+
+    for _ in range(restarts):
+        x0 = np.random.uniform(low, high, size=dim)
+        xmin, fmin, hist = gradient_descent(
+            f, grad_f, x0, alpha=alpha, max_iters=max_iters
+        )
+
+        if fmin < best_val:
+            best_val = fmin
+            best_x = xmin
+            best_hist = hist
+
+    return best_x, best_val, best_hist
+
+
+def multi_start_gd_momentum(
+    f,
+    grad_f,
+    alpha: float,
+    beta: float = 0.9,
+    restarts: int = 20,
+    max_iters: int = 10000,
+    low: float = -5,
+    high: float = 5,
+    dim: int = 1
+):
+    best_x = None
+    best_val = np.inf
+    best_hist = None
+
+    for _ in range(restarts):
+        x0 = np.random.uniform(low, high, size=dim)
+        xmin, fmin, hist = gradient_descent_momentum(
+            f, grad_f, x0, alpha=alpha, beta=beta, max_iters=max_iters
+        )
+
+        if fmin < best_val:
+            best_val = fmin
+            best_x = xmin
+            best_hist = hist
+
+    return best_x, best_val, best_hist
