@@ -14,7 +14,7 @@ from plots import (
 
 
 def experiment_1d():
-    alphas = [0.0005, 0.001, 0.005, 0.01, 0.05, 0.1]
+    alphas = [0.0005, 0.001, 0.005, 0.01, 0.04, 0.05, 0.1]
 
     print("------------ 1D Ackley gradient zwykły (20 restartów) -----------")
     for a in alphas:
@@ -57,7 +57,7 @@ def experiment_1d():
 
 
 def experiment_2d():
-    alphas = [0.0005, 0.001, 0.005, 0.01, 0.05, 0.1]
+    alphas = [0.0005, 0.001, 0.005, 0.01, 0.05, 0.08, 0.1]
 
     print("\n----------- 2D Ackley gradient zwykły (20 restartów) -----------")
     for a in alphas:
@@ -101,7 +101,7 @@ if __name__ == "__main__":
     experiment_1d()
     experiment_2d()
 
-    alpha_plot = 0.01
+    alpha_plot = 0.05
 
     print(f"\nRysuję wykres 1D dla alpha = {alpha_plot}")
     plot_ackley_1d_with_trajectories(alpha_gd=alpha_plot, alpha_mom=alpha_plot)

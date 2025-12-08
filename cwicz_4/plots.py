@@ -11,7 +11,7 @@ from solver import (
 )
 
 
-def plot_ackley_1d_with_trajectories(alpha_gd=0.01, alpha_mom=0.01):
+def plot_ackley_1d_with_trajectories(alpha_gd=0.04, alpha_mom=0.01):
     x = np.linspace(-5, 5, 1500)
     y = ackley_1d(x)
 
@@ -28,7 +28,7 @@ def plot_ackley_1d_with_trajectories(alpha_gd=0.01, alpha_mom=0.01):
         ackley_1d_grad,
         alpha=alpha_mom,
         beta=0.9,
-        restarts=20,
+        restarts=10,
         dim=1
     )
 
@@ -50,7 +50,7 @@ def plot_ackley_1d_with_trajectories(alpha_gd=0.01, alpha_mom=0.01):
     plt.show()
 
 
-def plot_ackley_2d_with_trajectories(alpha_gd=0.01, alpha_mom=0.01):
+def plot_ackley_2d_with_trajectories(alpha_gd=0.08, alpha_mom=0.01):
     x = np.linspace(-5, 5, 400)
     y = np.linspace(-5, 5, 400)
     X, Y = np.meshgrid(x, y)
@@ -64,7 +64,7 @@ def plot_ackley_2d_with_trajectories(alpha_gd=0.01, alpha_mom=0.01):
         ackley_2d,
         ackley_2d_grad,
         alpha=alpha_gd,
-        restarts=20,
+        restarts=10,
         dim=2
     )
 
@@ -82,7 +82,7 @@ def plot_ackley_2d_with_trajectories(alpha_gd=0.01, alpha_mom=0.01):
     plt.contour(X, Y, Z, colors='white', linewidths=0.4, levels=20)
     plt.colorbar(cf, label="f(x, y)")
 
-    plt.plot(hist_gd[:, 0], hist_gd[:, 1], 'o-', color='red', label="Gradient Descent")
+    plt.plot(hist_gd[:, 0], hist_gd[:, 1], 'x--', color='red', label="Gradient Descent")
     plt.plot(hist_mom[:, 0], hist_mom[:, 1], 'x--', color='yellow', label="Momentum")
 
     plt.xlabel("x")
