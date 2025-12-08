@@ -22,7 +22,7 @@ def discretize(df: pd.DataFrame) -> pd.DataFrame:
     Przygotowanie danych:
     - usuwa kolumnę 'id' (nie jest cechą),
     - czyści outliery w kolumnach ciągłych (1%–99% quantile),
-    - dyskretyzuje age, height, weight, ap_hi, ap_lo za pomocą pd.cut,
+    - dyskretyzuje age, height, weight, ap_hi, ap_lo za pomocą pd.cut (pandas),
     - inne kolumny (dyskretne) zamienia na stringi (kategorie),
     - uzupełnia brakujące wartości kategorią 'MISSING'.
     """
@@ -100,7 +100,7 @@ def load_prepared(
     """
     - wczytuje cardio_train.csv,
     - przygotowuje dane (czyszczenie + dyskretyzacja),
-    - dzieli na train/val/test.
+    - dzieli na train/val/test (60/20/20).
 
     Zwraca: X_train, X_val, X_test, y_train, y_val, y_test
     """
