@@ -47,3 +47,28 @@ def ackley_2d_grad(xy: np.ndarray) -> np.ndarray:
     term2_y = np.pi * np.exp(g) * np.sin(2.0 * np.pi * y)
 
     return np.array([term1_x + term2_x, term1_y + term2_y])
+
+def gradient_descent(
+    f,
+    grad_f,
+    x0,
+    alpha: float,
+    max_iters: int = 1000,
+    tol: float = 1e-6
+):
+    x = np.array(x0, dtype=float)
+    history = [x.copy()]
+
+    for k in range(max_iters):
+        g = grad_f(x)
+        step = alpha * g
+        x_new = x - step
+
+        history.append(x_new.copy())
+
+        if np.linalg.norm(x_new - x) < tol:
+            x = x_new
+            break
+        x = x_new
+
+    return x, f(x), np.array(history)
