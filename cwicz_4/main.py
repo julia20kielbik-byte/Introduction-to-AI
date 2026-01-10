@@ -77,7 +77,7 @@ def experiment_2d():
             f"iters={len(hist) - 1}"
         )
 
-    print("\n-------- 2D Ackley gradient z momentum (20 restartów) ---------")
+    print("\n---------- 2D Ackley gradient z momentum (20 restartów) ---------")
     for a in alphas:
         xmin, fmin, hist = multi_start_gd_momentum(
             ackley_2d,
