@@ -108,7 +108,7 @@ def main():
     experiments = [
         dict(name="baseline", gamma=0.99, beta=0.20, eps_start=1.00, eps_end=0.05, eps_decay=0.999),
 
-        dict(name="low_gamma", gamma=0.90, beta=0.20, eps_start=1.00, eps_end=0.05, eps_decay=0.999),
+        dict(name="low_gamma", gamma=0.900, beta=0.20, eps_start=1.00, eps_end=0.05, eps_decay=0.999),
         dict(name="high_gamma", gamma=0.995, beta=0.20, eps_start=1.00, eps_end=0.05, eps_decay=0.999),
 
         dict(name="low_beta", gamma=0.99, beta=0.05, eps_start=1.00, eps_end=0.05, eps_decay=0.999),
